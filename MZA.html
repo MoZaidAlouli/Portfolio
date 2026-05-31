@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed Zaid Alouli — Cybersecurity Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #111;
+    --ink2: #3a3a3a;
+    --ink3: #777;
+    --bg: #f7f5f1;
+    --bg2: #fff;
+    --bg3: #eeebe4;
+    --green: #0f6e56;
+    --green2: #1D9E75;
+    --green-light: #dff2ea;
+    --border: rgba(0,0,0,0.10);
+    --radius: 5px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  a { color: var(--green2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* LANG TOGGLE */
+  .lang-toggle {
+    background: var(--ink);
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.6rem 4rem;
+  }
+
+  .toggle-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.75);
+    padding: 4px 14px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+
+  .toggle-btn:hover {
+    background: var(--green2);
+    border-color: var(--green2);
+    color: #fff;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: #fff;
+    padding: 2rem 4rem 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .h-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .h-roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 1.4rem;
+  }
+
+  .h-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    padding: 3px 11px;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.22);
+    color: rgba(255,255,255,0.75);
+  }
+
+  .h-role.hi {
+    background: var(--green2);
+    border-color: var(--green2);
+    color: #fff;
+  }
+
+  .h-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.4rem;
+    row-gap: 0.4rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .h-contacts a { color: var(--green2); }
+
+  .thm-badge {
+    background: var(--green);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.4rem;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .thm-rank {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .thm-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.65);
+    margin-top: 4px;
+    letter-spacing: 0.06em;
+  }
+
+  /* SUMMARY BAND */
+  .summary {
+    background: var(--green-light);
+    border-top: 2px solid var(--green2);
+    border-bottom: 1px solid rgba(15,110,86,0.15);
+    padding: 1.2rem 4rem;
+    font-size: 0.9rem;
+    color: var(--ink2);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  .summary strong { font-weight: 500; color: var(--ink); }
+
+  /* BODY LAYOUT */
+  .body {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+  }
+
+  .main { padding: 2rem 3rem 2rem 4rem; border-right: 1px solid var(--border); }
+  .side { padding: 2rem 2.5rem 2rem 2rem; background: var(--bg); }
+
+  /* SECTION HEADING */
+  .sec { margin-bottom: 2.2rem; }
+
+  .sec-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.2rem;
+  }
+
+  .sec-head::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* EXPERIENCE */
+  .exp { margin-bottom: 1.6rem; padding-bottom: 1.6rem; border-bottom: 1px solid var(--border); }
+  .exp:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .exp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .exp-title { font-size: 0.95rem; font-weight: 500; color: var(--ink); }
+
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--ink3);
+    white-space: nowrap;
+  }
+
+  .exp-co {
+    font-size: 0.8rem;
+    color: var(--green);
+    font-weight: 500;
+    margin: 0.15rem 0 0.6rem;
+  }
+
+  .exp-desc {
+    font-size: 0.845rem;
+    color: var(--ink2);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  .exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 0.65rem;
+  }
+
+  .exp-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    background: var(--bg3);
+    color: var(--ink3);
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+
+  /* SOFT SKILLS GRID */
+  .soft-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .soft-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--green2);
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+  }
+
+  .soft-title {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+
+  .soft-desc {
+    font-size: 0.77rem;
+    color: var(--ink3);
+    line-height: 1.55;
+    font-weight: 300;
+  }
+
+  /* SIDEBAR */
+  .side-sec { margin-bottom: 1.8rem; }
+
+  .side-head {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-group { margin-bottom: 0.9rem; }
+
+  .skill-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.45rem;
+  }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    background: var(--bg3);
+    color: var(--ink2);
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+
+  .tag.hi { background: var(--green); color: #fff; }
+
+  .lang-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.82rem;
+  }
+
+  .lang-row:last-child { border-bottom: none; }
+
+  .lang-lvl {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink3);
+  }
+
+  .cert-list { list-style: none; }
+
+  .cert-list li {
+    font-size: 0.78rem;
+    color: var(--ink2);
+    padding: 0.38rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    line-height: 1.4;
+  }
+
+  .cert-list li:last-child { border-bottom: none; }
+
+  .cert-list li::before {
+    content: '✓';
+    color: var(--green2);
+    font-size: 0.68rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .cert-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--ink3);
+    display: block;
+  }
+
+  .edu-item { margin-bottom: 0.85rem; }
+
+  .edu-deg {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .edu-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink3);
+    margin-top: 2px;
+  }
+
+  .avail-box {
+    background: var(--green);
+    border-radius: var(--radius);
+    padding: 0.9rem 1.1rem;
+  }
+
+  .avail-box p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .avail-box strong { color: #fff; font-weight: 500; }
+
+  .cert-more {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--ink3);
+    margin-top: 0.5rem;
+    display: block;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .lang-toggle { padding: 0.5rem 1.5rem; }
+    header { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
+    .summary { padding: 1rem 1.5rem; }
+    .body { grid-template-columns: 1fr; }
+    .main { padding: 1.5rem; border-right: none; border-bottom: 1px solid var(--border); }
+    .side { padding: 1.5rem; }
+    .soft-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANGUAGE TOGGLE BAR -->
+<div class="lang-toggle">
+  <button class="toggle-btn" id="langBtn" onclick="toggleLang()">Passer en français</button>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div>
+    <div class="h-name">Mohamed<br>Zaid Alouli</div>
+    <div class="h-roles">
+      <span class="h-role hi" data-en="Penetration Tester" data-fr="Testeur d'intrusion">Penetration Tester</span>
+      <span class="h-role hi" data-en="Solution Engineer" data-fr="Ingénieur Solution">Solution Engineer</span>
+      <span class="h-role" data-en="MDR Operations" data-fr="Opérations MDR">MDR Operations</span>
+      <span class="h-role" data-en="Security Analyst" data-fr="Analyste Sécurité">Security Analyst</span>
+      <span class="h-role" data-en="CTF Player" data-fr="Joueur CTF">CTF Player</span>
+    </div>
+    <div class="h-contacts">
+      <span>&#9993; <a href="mailto:aloulimohamedzaid@gmail.com">aloulimohamedzaid@gmail.com</a></span>
+      <span>&#9990; +212 698 439 825</span>
+      <span>&#9956; Maroc</span>
+      <span><a href="https://linkedin.com/in/mohamed-zaid-alouli" target="_blank">LinkedIn</a></span>
+      <span><a href="https://tryhackme.com" target="_blank">TryHackMe</a></span>
+    </div>
+  </div>
+  <div class="thm-badge">
+    <div class="thm-rank">Top 1%</div>
+    <div class="thm-label" data-en="TryHackMe Global" data-fr="TryHackMe Mondial">TryHackMe Global</div>
+  </div>
+</header>
+
+<!-- SUMMARY -->
+<div class="summary">
+  <span data-en>
+    Cybersecurity professional who bridges the <strong>offensive and operational sides of security</strong>, equally comfortable finding vulnerabilities in a web application as explaining a security architecture to a room of executives. Open to on-site roles in Morocco, fully remote positions, and international opportunities. French and English fluent, 22+ certifications, TryHackMe top 1% globally.
+  </span>
+  <span data-fr style="display:none">
+    Professionnel en cybersécurité alliant <strong>expertise offensive et opérationnelle</strong>, aussi à l'aise pour identifier des vulnérabilités dans une application web que pour expliquer une architecture de sécurité à des décideurs non techniques. Disponible pour des postes en présentiel au Maroc, en télétravail complet ou pour des opportunités à l'international. Bilingue français/anglais, plus de 22 certifications, classé dans le top 1% mondial sur TryHackMe.
+  </span>
+</div>
+
+<!-- BODY -->
+<div class="body">
+
+  <!-- MAIN COLUMN -->
+  <main class="main">
+
+    <!-- Experience -->
+    <section class="sec">
+      <h2 class="sec-head" data-en="Experience" data-fr="Expérience">Experience</h2>
+
+      <div class="exp">
+        <div class="exp-top">
+          <span class="exp-title" data-en="Solution Engineer" data-fr="Ingénieur Solution">Solution Engineer</span>
+          <span class="exp-period">Août 2025 – Jan 2026</span>
+        </div>
+        <div class="exp-co">Nucleon Security · Rabat</div>
+        <p class="exp-desc">
+          <span data-en>Owned the full technical relationship with enterprise clients, from first conversation through live deployment. Designed bespoke security architectures, ran product demos and proof-of-concept sessions, and translated complex security concepts into clear business value for non-technical decision-makers. Served as the bridge between the product team and clients, ensuring solutions were not just deployed but genuinely understood and adopted.</span>
+          <span data-fr style="display:none">Prise en charge de la relation technique complète avec les clients entreprise, de la première prise de contact jusqu'au déploiement en production. Conception d'architectures de sécurité sur mesure, animation de démonstrations produit et de sessions de proof-of-concept, et traduction de concepts techniques complexes en valeur métier concrète pour des interlocuteurs non techniques. Interface entre l'équipe produit et les clients pour garantir une adoption réelle des solutions déployées.</span>
+        </p>
+        <div class="exp-tags">
+          <span class="exp-tag" data-en="Solution Architecture" data-fr="Architecture de solution">Solution Architecture</span>
+          <span class="exp-tag" data-en="Pre-sales" data-fr="Avant-vente">Pre-sales</span>
+          <span class="exp-tag" data-en="Client Consulting" data-fr="Conseil client">Client Consulting</span>
+          <span class="exp-tag">PoC / Demos</span>
+          <span class="exp-tag" data-en="Stakeholder Communication" data-fr="Communication parties prenantes">Stakeholder Communication</span>
+        </div>
+      </div>
+
+      <div class="exp">
+        <div class="exp-top">
+          <span class="exp-title" data-en="Integration &amp; MDR Team Leader" data-fr="Responsable Équipe Intégration et MDR">Integration &amp; MDR Team Leader</span>
+          <span class="exp-period">Juin 2025 – Août 2025</span>
+        </div>
+        <div class="exp-co">Nucleon Security · Rabat</div>
+        <p class="exp-desc">
+          <span data-en>Stepped into a leadership role managing integration projects and the day-to-day rhythm of the MDR team. Coordinated threat detection workflows, handled incident escalation, and mentored analysts while driving process improvements that made the team faster and more consistent under pressure.</span>
+          <span data-fr style="display:none">Prise en charge d'un rôle de leadership sur les projets d'intégration et le fonctionnement quotidien de l'équipe MDR. Coordination des flux de détection des menaces, gestion des escalades d'incidents et accompagnement des analystes, tout en pilotant des améliorations de processus ayant accru la réactivité et la fiabilité de l'équipe.</span>
+        </p>
+        <div class="exp-tags">
+          <span class="exp-tag" data-en="Team Leadership" data-fr="Leadership d'équipe">Team Leadership</span>
+          <span class="exp-tag" data-en="Incident Response" data-fr="Réponse aux incidents">Incident Response</span>
+          <span class="exp-tag" data-en="Process Improvement" data-fr="Amélioration des processus">Process Improvement</span>
+          <span class="exp-tag">MDR Operations</span>
+        </div>
+      </div>
+
+      <div class="exp">
+        <div class="exp-top">
+          <span class="exp-title" data-en="MDR Security Analyst" data-fr="Analyste Sécurité MDR">MDR Security Analyst</span>
+          <span class="exp-period">Nov 2024 – Juin 2025</span>
+        </div>
+        <div class="exp-co">Nucleon Security · Rabat</div>
+        <p class="exp-desc">
+          <span data-en>Day-to-day security operations: monitoring client environments via the Nucleon EDR platform, triaging alerts, hunting for threats, and responding to incidents. Developed a sharp instinct for separating real threats from noise, and a habit of clean documentation that made team handoffs smoother across shifts.</span>
+          <span data-fr style="display:none">Opérations de sécurité au quotidien : surveillance des environnements clients via la plateforme Nucleon EDR, triage des alertes, chasse aux menaces et réponse aux incidents. Développement d'un sens aigu pour distinguer les vraies menaces du bruit de fond, et d'une rigueur documentaire facilitant les passations entre équipes.</span>
+        </p>
+        <div class="exp-tags">
+          <span class="exp-tag">Nucleon EDR</span>
+          <span class="exp-tag" data-en="Threat Detection" data-fr="Détection des menaces">Threat Detection</span>
+          <span class="exp-tag" data-en="Threat Hunting" data-fr="Chasse aux menaces">Threat Hunting</span>
+          <span class="exp-tag" data-en="Alert Triage" data-fr="Triage des alertes">Alert Triage</span>
+        </div>
+      </div>
+
+      <div class="exp">
+        <div class="exp-top">
+          <span class="exp-title" data-en="Jr. Penetration Tester" data-fr="Testeur d'intrusion junior">Jr. Penetration Tester</span>
+          <span class="exp-period">Juil 2024 – Sep 2024</span>
+        </div>
+        <div class="exp-co">DataProtect · Casablanca</div>
+        <p class="exp-desc">
+          <span data-en>Ran penetration tests on web applications and network infrastructure, then delivered reports that were actually useful: clear risk ratings, concrete remediation steps, no jargon overload. Built custom scripts to automate parts of the testing workflow, cutting assessment time without cutting corners.</span>
+          <span data-fr style="display:none">Réalisation de tests d'intrusion sur des applications web et infrastructures réseau, suivis de rapports réellement exploitables : niveaux de risque clairs, étapes de remédiation concrètes, sans jargon superflu. Développement de scripts personnalisés pour automatiser certaines phases des tests, réduisant les délais d'évaluation sans sacrifier la qualité.</span>
+        </p>
+        <div class="exp-tags">
+          <span class="exp-tag" data-en="Web App Pentesting" data-fr="Pentest applicatif web">Web App Pentesting</span>
+          <span class="exp-tag">Burp Suite</span>
+          <span class="exp-tag">Metasploit</span>
+          <span class="exp-tag">Nmap</span>
+          <span class="exp-tag" data-en="Automation" data-fr="Automatisation">Automation</span>
+          <span class="exp-tag" data-en="Reporting" data-fr="Rédaction de rapports">Reporting</span>
+        </div>
+      </div>
+
+      <div class="exp">
+        <div class="exp-top">
+          <span class="exp-title" data-en="Systems &amp; Network Administrator" data-fr="Administrateur Systèmes et Réseaux">Systems &amp; Network Administrator</span>
+          <span class="exp-period">Oct 2023 – Fév 2024</span>
+        </div>
+        <div class="exp-co">Majjane · Rabat</div>
+        <p class="exp-desc">
+          <span data-en>Installed, configured, and maintained web servers, databases, and applications. Implemented security policies across the infrastructure and supported developers and staff with technical troubleshooting.</span>
+          <span data-fr style="display:none">Installation, configuration et maintenance de serveurs web, bases de données et applications. Mise en place de politiques de sécurité sur l'ensemble de l'infrastructure et support technique aux développeurs et au personnel.</span>
+        </p>
+        <div class="exp-tags">
+          <span class="exp-tag" data-en="Network Administration" data-fr="Administration réseau">Network Administration</span>
+          <span class="exp-tag" data-en="Security Policy" data-fr="Politique de sécurité">Security Policy</span>
+          <span class="exp-tag">Linux</span>
+        </div>
+      </div>
+
+      <div class="exp">
+        <div class="exp-top">
+          <span class="exp-title" data-en="Jr. Penetration Tester" data-fr="Testeur d'intrusion junior">Jr. Penetration Tester</span>
+          <span class="exp-period">Mai 2023 – Juil 2023</span>
+        </div>
+        <div class="exp-co">Bibliothèque Nationale du Royaume du Maroc · Rabat</div>
+        <p class="exp-desc">
+          <span data-en>Identified and managed vulnerabilities across the institution's web presence through structured intrusion testing. Also drafted the IT usage charter that shaped how staff interacted with digital systems, a policy writing task as much as a technical one. Established a security assessment schedule aligned with DGSSI recommendations.</span>
+          <span data-fr style="display:none">Identification et gestion des vulnérabilités du site web institutionnel via des tests d'intrusion structurés. Rédaction de la charte d'utilisation des systèmes d'information, un exercice autant rédactionnel que technique. Élaboration d'un calendrier d'évaluations de sécurité conforme aux recommandations de la DGSSI.</span>
+        </p>
+        <div class="exp-tags">
+          <span class="exp-tag" data-en="Intrusion Testing" data-fr="Tests d'intrusion">Intrusion Testing</span>
+          <span class="exp-tag" data-en="Vulnerability Management" data-fr="Gestion des vulnérabilités">Vulnerability Management</span>
+          <span class="exp-tag" data-en="Policy Writing" data-fr="Rédaction de chartes">Policy Writing</span>
+          <span class="exp-tag">DGSSI</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Beyond technical -->
+    <section class="sec">
+      <h2 class="sec-head" data-en="Beyond the technical" data-fr="Au-delà du technique">Beyond the technical</h2>
+      <div class="soft-grid">
+        <div class="soft-card">
+          <div class="soft-title" data-en="Client communication" data-fr="Communication client">Client communication</div>
+          <div class="soft-desc">
+            <span data-en>Comfortable presenting to non-technical audiences, translating threats and architectures into language that resonates with business stakeholders, not just security teams.</span>
+            <span data-fr style="display:none">À l'aise face à des interlocuteurs non techniques, capable de traduire des menaces et des architectures complexes en arguments compréhensibles pour des décideurs métier.</span>
+          </div>
+        </div>
+        <div class="soft-card">
+          <div class="soft-title" data-en="Report writing" data-fr="Rédaction de rapports">Report writing</div>
+          <div class="soft-desc">
+            <span data-en>Writes pentest and incident reports that are clear, well-structured, and actionable. Findings actually get fixed.</span>
+            <span data-fr style="display:none">Rédige des rapports de pentest et d'incident clairs, bien structurés et exploitables. Les recommandations sont suivies d'effets.</span>
+          </div>
+        </div>
+        <div class="soft-card">
+          <div class="soft-title" data-en="Team leadership" data-fr="Leadership d'équipe">Team leadership</div>
+          <div class="soft-desc">
+            <span data-en>Led an MDR team with a focus on coordination and morale, not just output. Values making the people around him better at their jobs.</span>
+            <span data-fr style="display:none">A dirigé une équipe MDR en misant sur la coordination et la cohésion, pas seulement la performance. Attache de l'importance à faire progresser les personnes qui l'entourent.</span>
+          </div>
+        </div>
+        <div class="soft-card">
+          <div class="soft-title" data-en="Fast learner" data-fr="Apprentissage rapide">Fast learner</div>
+          <div class="soft-desc">
+            <span data-en>Three promotions in under ten months. Picks up new tools, platforms, and contexts quickly and applies them carefully rather than recklessly.</span>
+            <span data-fr style="display:none">Trois promotions en moins de dix mois. S'approprie rapidement de nouveaux outils, plateformes et contextes, en les appliquant avec méthode plutôt qu'à la légère.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="side">
+
+    <div class="side-sec">
+      <div class="side-head" data-en="Technical skills" data-fr="Compétences techniques">Technical skills</div>
+      <div class="skill-group">
+        <div class="skill-label" data-en="Offensive security" data-fr="Sécurité offensive">Offensive security</div>
+        <div class="tags">
+          <span class="tag hi" data-en="Penetration Testing" data-fr="Tests d'intrusion">Penetration Testing</span>
+          <span class="tag hi" data-en="Web App Testing" data-fr="Tests applicatifs web">Web App Testing</span>
+          <span class="tag">Metasploit</span>
+          <span class="tag">Burp Suite</span>
+          <span class="tag">Nmap</span>
+          <span class="tag" data-en="Recon / OSINT" data-fr="Reconnaissance / OSINT">Recon / OSINT</span>
+          <span class="tag" data-en="Exploitation" data-fr="Exploitation">Exploitation</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-label" data-en="Detection &amp; response" data-fr="Détection et réponse">Detection &amp; response</div>
+        <div class="tags">
+          <span class="tag hi">Nucleon EDR</span>
+          <span class="tag" data-en="Threat Hunting" data-fr="Chasse aux menaces">Threat Hunting</span>
+          <span class="tag" data-en="Incident Response" data-fr="Réponse aux incidents">Incident Response</span>
+          <span class="tag" data-en="Alert Triage" data-fr="Triage des alertes">Alert Triage</span>
+          <span class="tag" data-en="Network Defense" data-fr="Défense réseau">Network Defense</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-label" data-en="Engineering &amp; tooling" data-fr="Ingénierie et outils">Engineering &amp; tooling</div>
+        <div class="tags">
+          <span class="tag" data-en="Solution Architecture" data-fr="Architecture de solution">Solution Architecture</span>
+          <span class="tag">Python</span>
+          <span class="tag">Linux</span>
+          <span class="tag" data-en="Pre-sales / PoC" data-fr="Avant-vente / PoC">Pre-sales / PoC</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-sec">
+      <div class="side-head" data-en="Languages" data-fr="Langues">Languages</div>
+      <div class="lang-row"><span data-en="Arabic" data-fr="Arabe">Arabic</span><span class="lang-lvl" data-en="Native" data-fr="Maternelle">Native</span></div>
+      <div class="lang-row"><span data-en="French" data-fr="Français">French</span><span class="lang-lvl" data-en="Operational" data-fr="Opérationnel">Operational</span></div>
+      <div class="lang-row"><span data-en="English" data-fr="Anglais">English</span><span class="lang-lvl" data-en="Advanced" data-fr="Avancé">Advanced</span></div>
+    </div>
+
+    <div class="side-sec">
+      <div class="side-head" data-en="Key certifications" data-fr="Certifications clés">Key certifications</div>
+      <ul class="cert-list">
+        <li><span>CompTIA PenTest+<span class="cert-sub">CompTIA · Oct 2024</span></span></li>
+        <li><span>Nucleon EDR Certified Architect<span class="cert-sub">Nucleon · Jan 2025</span></span></li>
+        <li><span>Jr Penetration Tester<span class="cert-sub">TryHackMe · Sep 2024</span></span></li>
+        <li><span>Certified AppSec Practitioner (CAP)<span class="cert-sub">The SecOps Group</span></span></li>
+        <li><span>Certified Network Security Practitioner<span class="cert-sub">The SecOps Group</span></span></li>
+        <li><span>Ethical Hacker<span class="cert-sub">Cisco · Dec 2023</span></span></li>
+        <li><span>Google Cybersecurity Certificate<span class="cert-sub">Google · Jan 2024</span></span></li>
+        <li><span>IBM Cybersecurity Fundamentals<span class="cert-sub">IBM · Jan 2024</span></span></li>
+      </ul>
+      <span class="cert-more" data-en="+ 14 more · 22 certifications total" data-fr="+ 14 autres · 22 certifications au total">+ 14 more · 22 certifications total</span>
+    </div>
+
+    <div class="side-sec">
+      <div class="side-head" data-en="Education" data-fr="Formation">Education</div>
+      <div class="edu-item">
+        <div class="edu-deg" data-en="Licence — Digital Transformation &amp; Cybersecurity Engineering" data-fr="Licence — Ingénierie de la transformation digitale et de la Cybersécurité">Licence — Digital Transformation &amp; Cybersecurity Engineering</div>
+        <div class="edu-meta">ENSA · Université Ibn Tofail, Kénitra · 2023–2024</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-deg" data-en="Diplôme — Digital Infrastructure &amp; Cybersecurity" data-fr="Diplôme — Infrastructure Digitale option Cybersécurité">Diplôme — Digital Infrastructure &amp; Cybersecurity</div>
+        <div class="edu-meta">ISTA, Skhirat-Témara · 2021–2023</div>
+      </div>
+    </div>
+
+    <div class="side-sec">
+      <div class="side-head" data-en="Availability" data-fr="Disponibilité">Availability</div>
+      <div class="avail-box">
+        <p>
+          <span data-en>Open to <strong>on-site roles in Morocco</strong>, <strong>fully remote positions</strong>, and <strong>international opportunities</strong>. French and English fluency available across time zones.</span>
+          <span data-fr style="display:none">Disponible pour des postes <strong>en présentiel au Maroc</strong>, en <strong>télétravail complet</strong> et pour des <strong>opportunités à l'international</strong>. Bilingue français/anglais, disponible sur plusieurs fuseaux horaires.</span>
+        </p>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<script>
+  let currentLang = 'en';
+
+  function toggleLang() {
+    currentLang = currentLang === 'en' ? 'fr' : 'en';
+    const btn = document.getElementById('langBtn');
+
+    // Toggle button label
+    btn.textContent = currentLang === 'en' ? 'Passer en français' : 'Switch to English';
+
+    // Update html lang attribute
+    document.documentElement.lang = currentLang;
+
+    // Elements with data-en / data-fr attributes on text nodes
+    document.querySelectorAll('[data-en][data-fr]').forEach(el => {
+      el.textContent = currentLang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-fr');
+    });
+
+    // Inline span blocks with just data-en or data-fr present (for long text blocks)
+    document.querySelectorAll('span[data-en], span[data-fr]').forEach(el => {
+      const isEnBlock = el.hasAttribute('data-en') && el.getAttribute('data-en') === '';
+      const isFrBlock = el.hasAttribute('data-fr') && el.getAttribute('data-fr') === '';
+      if (isEnBlock || (el.hasAttribute('data-en') && !el.getAttribute('data-en'))) {
+        el.style.display = currentLang === 'en' ? '' : 'none';
+      }
+      if (isFrBlock || (el.hasAttribute('data-fr') && !el.getAttribute('data-fr'))) {
+        el.style.display = currentLang === 'fr' ? '' : 'none';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
